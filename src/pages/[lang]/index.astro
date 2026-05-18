@@ -1,0 +1,217 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getLangFromUrl, useTranslations, localizePath } from '../../utils/i18n';
+import { getBlogPosts, getProjects } from '../../utils/content';
+import { getLangStaticPaths } from '../../utils/routing';
+
+export const getStaticPaths = getLangStaticPaths;
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const posts = await getBlogPosts(lang);
+const projects = await getProjects(lang);
+const featuredProjects = projects.filter((p) => p.data.featured);
+const recentPosts = posts.slice(0, 3);
+---
+
+<BaseLayout lang={lang}>
+  <div class="page">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-avatar">
+            <img src="/images/avatar.jpg" alt="Avatar" width="120" height="120" />
+          </div>
+          <h1 class="hero-title">
+            {t('home.hero.title')}<br />
+            <span class="hero-name">Your Name</span>
+          </h1>
+          <p class="hero-subtitle">{t('home.hero.subtitle')}</p>
+          <p class="hero-desc">{t('home.hero.description')}</p>
+          <div class="hero-actions">
+            <a href={localizePath('/projects', lang)} class="btn btn-primary">{t('home.featured.viewAll')}</a>
+            <a href={localizePath('/contact', lang)} class="btn btn-secondary">{t('contact.title')}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects -->
+    {featuredProjects.length > 0 && (
+      <section class="section">
+        <div class="container">
+          <h2 class="section-title">{t('home.featured.title')}</h2>
+          <div class="project-grid">
+            {featuredProjects.slice(0, 3).map((project) => (
+              <ProjectCard project={project} lang={lang} />
+            ))}
+          </div>
+          <div class="view-all">
+            <a href={localizePath('/projects', lang)}>{t('home.featured.viewAll')} →</a>
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- Latest Posts -->
+    {recentPosts.length > 0 && (
+      <section class="section">
+        <div class="container">
+          <h2 class="section-title">{t('home.latest.title')}</h2>
+          <div class="post-list">
+            {recentPosts.map((post) => (
+              <a href={localizePath(`/blog/${post.slug}`, lang)} class="post-item">
+                <article>
+                  <time class="post-date">{post.data.date.toLocaleDateString(lang === 'zh' ? 'zh-CN' : 'en-US')}</time>
+                  <h3 class="post-title">{post.data.title}</h3>
+                  <p class="post-desc">{post.data.description}</p>
+                </article>
+              </a>
+            ))}
+          </div>
+          <div class="view-all">
+            <a href={localizePath('/blog', lang)}>{t('blog.title')} →</a>
+          </div>
+        </div>
+      </section>
+    )}
+  </div>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding: 60px 0 40px;
+    text-align: center;
+  }
+
+  .hero-content {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .hero-avatar img {
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 24px;
+    border: 3px solid var(--color-border);
+  }
+
+  .hero-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+
+  .hero-name {
+    background: linear-gradient(135deg, var(--color-accent), #a855f7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-subtitle {
+    font-size: 1.2rem;
+    color: var(--color-accent);
+    margin-bottom: 12px;
+  }
+
+  .hero-desc {
+    color: var(--color-text-secondary);
+    margin-bottom: 32px;
+    font-size: 1.05rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: all var(--transition);
+  }
+
+  .btn-primary {
+    background: var(--color-accent);
+    color: #fff;
+  }
+
+  .btn-primary:hover {
+    background: var(--color-accent-hover);
+    color: #fff;
+  }
+
+  .btn-secondary {
+    background: var(--color-bg-secondary);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--color-accent);
+  }
+
+  .section {
+    padding: 40px 0;
+  }
+
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+  }
+
+  .view-all {
+    margin-top: 24px;
+    text-align: center;
+  }
+
+  .post-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .post-item {
+    display: block;
+    padding: 20px;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    transition: all var(--transition);
+    color: var(--color-text);
+  }
+
+  .post-item:hover {
+    border-color: var(--color-accent);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  [data-theme='dark'] .post-item:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+
+  .post-date {
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+  }
+
+  .post-title {
+    font-size: 1.15rem;
+    margin: 4px 0 8px;
+  }
+
+  .post-desc {
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+  }
+</style>

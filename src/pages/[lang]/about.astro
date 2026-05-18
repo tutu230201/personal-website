@@ -1,0 +1,208 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getLangFromUrl, useTranslations } from '../../utils/i18n';
+import { getLangStaticPaths } from '../../utils/routing';
+
+export const getStaticPaths = getLangStaticPaths;
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<BaseLayout lang={lang} title={t('about.title')}>
+  <div class="page container">
+    <h1 class="section-title">{t('about.title')}</h1>
+
+    <div class="about-content">
+      <div class="about-intro">
+        <img src="/images/avatar.jpg" alt="Avatar" class="about-avatar" width="200" height="200" />
+        <div class="about-text">
+          <h2>Your Name</h2>
+          <p class="about-role">{t('home.hero.subtitle')}</p>
+          <p>
+            这里写你的个人介绍。可以写你的背景、兴趣、职业经历等。
+          </p>
+          <p>
+            这是一个支持中英文的个人网站模板。你可以自由修改这里的内容。
+          </p>
+          <a href="/resume.pdf" class="btn btn-primary" download>{t('about.download')}</a>
+        </div>
+      </div>
+
+      <section class="about-section">
+        <h2>{t('resume.skills')}</h2>
+        <div class="skills-cloud">
+          {['JavaScript', 'TypeScript', 'React', 'Vue', 'Node.js', 'Python', 'CSS', 'HTML', 'Git', 'Docker', 'Astro', 'Rust'].map(
+            (skill) => (
+              <span class="skill-tag">{skill}</span>
+            )
+          )}
+        </div>
+      </section>
+
+      <section class="about-section">
+        <h2>{t('resume.experience')}</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-date">2024 - 至今</div>
+            <div class="timeline-content">
+              <h3>高级软件工程师</h3>
+              <p class="timeline-company">某某公司</p>
+              <p>在这里描述你的工作职责和成就。</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">2022 - 2024</div>
+            <div class="timeline-content">
+              <h3>软件工程师</h3>
+              <p class="timeline-company">某某公司</p>
+              <p>在这里描述你的工作职责和成就。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-section">
+        <h2>{t('resume.education')}</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-date">2018 - 2022</div>
+            <div class="timeline-content">
+              <h3>计算机科学 本科</h3>
+              <p class="timeline-company">某某大学</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .about-content {
+    max-width: 800px;
+  }
+
+  .about-intro {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+    margin-bottom: 48px;
+  }
+
+  .about-avatar {
+    border-radius: 16px;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  .about-text h2 {
+    font-size: 1.8rem;
+    margin-bottom: 4px;
+  }
+
+  .about-role {
+    color: var(--color-accent);
+    margin-bottom: 16px;
+  }
+
+  .about-text p {
+    margin-bottom: 12px;
+    line-height: 1.7;
+  }
+
+  .about-section {
+    margin-bottom: 48px;
+  }
+
+  .about-section h2 {
+    font-size: 1.4rem;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .skills-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .skill-tag {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    background: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    transition: all var(--transition);
+  }
+
+  .skill-tag:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .timeline-item {
+    display: flex;
+    gap: 24px;
+  }
+
+  .timeline-date {
+    min-width: 120px;
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+    font-weight: 500;
+  }
+
+  .timeline-content h3 {
+    font-size: 1.1rem;
+    margin-bottom: 2px;
+  }
+
+  .timeline-company {
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: all var(--transition);
+    margin-top: 16px;
+  }
+
+  .btn-primary {
+    background: var(--color-accent);
+    color: #fff;
+  }
+
+  .btn-primary:hover {
+    background: var(--color-accent-hover);
+    color: #fff;
+  }
+
+  @media (max-width: 640px) {
+    .about-intro {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .timeline-item {
+      flex-direction: column;
+      gap: 4px;
+    }
+  }
+</style>

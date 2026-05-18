@@ -1,0 +1,48 @@
+{
+  "site.title": "个人网站",
+  "site.description": "欢迎来到我的个人网站，这里展示我的项目、博客和摄影作品。",
+
+  "nav.home": "首页",
+  "nav.about": "关于",
+  "nav.projects": "项目",
+  "nav.blog": "博客",
+  "nav.gallery": "画廊",
+  "nav.resume": "简历",
+  "nav.contact": "联系",
+
+  "home.hero.title": "你好，我是",
+  "home.hero.subtitle": "全栈开发者 / 设计师 / 创作者",
+  "home.hero.description": "热衷于用代码和设计创造有价值的产品。",
+  "home.featured.title": "精选项目",
+  "home.featured.viewAll": "查看全部",
+  "home.latest.title": "最新文章",
+
+  "about.title": "关于我",
+  "about.download": "下载简历",
+
+  "projects.title": "我的项目",
+  "projects.viewProject": "查看项目",
+  "projects.sourceCode": "源代码",
+
+  "blog.title": "博客",
+  "blog.readMore": "阅读更多",
+  "blog.tags": "标签",
+  "blog.publishedOn": "发表于",
+
+  "gallery.title": "照片画廊",
+
+  "resume.title": "简历",
+  "resume.experience": "工作经历",
+  "resume.education": "教育背景",
+  "resume.skills": "技能",
+
+  "contact.title": "联系我",
+  "contact.description": "有任何问题或合作意向？欢迎联系我。",
+  "contact.email": "发送邮件",
+
+  "footer.copyright": "© 2026 保留所有权利",
+
+  "theme.light": "浅色",
+  "theme.dark": "深色",
+  "language.switch": "English"
+}

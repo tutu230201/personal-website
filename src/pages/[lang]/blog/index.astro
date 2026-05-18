@@ -1,0 +1,165 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getLangFromUrl, useTranslations, localizePath } from '../../../utils/i18n';
+import { getBlogPosts, getBlogTags } from '../../../utils/content';
+import { getLangStaticPaths } from '../../../utils/routing';
+
+export const getStaticPaths = getLangStaticPaths;
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+let page = 1;
+const pageSize = 10;
+
+const posts = await getBlogPosts(lang);
+const tags = await getBlogTags(lang);
+const paginatedPosts = posts.slice(0, page * pageSize);
+---
+
+<BaseLayout lang={lang} title={t('blog.title')}>
+  <div class="page container">
+    <h1 class="section-title">{t('blog.title')}</h1>
+
+    <div class="blog-layout">
+      <div class="blog-main">
+        {paginatedPosts.length > 0 ? (
+          <div class="post-list">
+            {paginatedPosts.map((post) => (
+              <a href={localizePath(`/blog/${post.slug}`, lang)} class="post-card">
+                <article>
+                  <time class="post-date">{post.data.date.toLocaleDateString(lang === 'zh' ? 'zh-CN' : 'en-US')}</time>
+                  <h2 class="post-title">{post.data.title}</h2>
+                  <p class="post-desc">{post.data.description}</p>
+                  {post.data.tags && post.data.tags.length > 0 && (
+                    <div class="post-tags">
+                      {post.data.tags.map((tag) => (
+                        <span class="tag">{tag}</span>
+                      ))}
+                    </div>
+                  )}
+                </article>
+              </a>
+            ))}
+          </div>
+        ) : (
+          <div class="empty-state">
+            <p>博客文章正在准备中...</p>
+          </div>
+        )}
+      </div>
+
+      {tags.length > 0 && (
+        <aside class="blog-sidebar">
+          <h3>{t('blog.tags')}</h3>
+          <div class="tag-cloud">
+            {tags.map((tag) => (
+              <span class="tag">{tag}</span>
+            ))}
+          </div>
+        </aside>
+      )}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .blog-layout {
+    display: flex;
+    gap: 40px;
+  }
+
+  .blog-main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .post-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .post-card {
+    display: block;
+    padding: 24px;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    transition: all var(--transition);
+    color: var(--color-text);
+  }
+
+  .post-card:hover {
+    border-color: var(--color-accent);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  [data-theme='dark'] .post-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+
+  .post-date {
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+  }
+
+  .post-title {
+    font-size: 1.3rem;
+    margin: 8px 0 12px;
+  }
+
+  .post-desc {
+    font-size: 0.95rem;
+    color: var(--color-text-secondary);
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+
+  .post-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 2px 10px;
+    font-size: 0.8rem;
+    border-radius: 4px;
+    background: var(--color-bg-secondary);
+    color: var(--color-text-secondary);
+    border: 1px solid var(--color-border);
+  }
+
+  .blog-sidebar {
+    width: 220px;
+    flex-shrink: 0;
+  }
+
+  .blog-sidebar h3 {
+    font-size: 1rem;
+    margin-bottom: 12px;
+  }
+
+  .tag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 80px 0;
+    color: var(--color-text-secondary);
+  }
+
+  @media (max-width: 768px) {
+    .blog-layout {
+      flex-direction: column;
+    }
+
+    .blog-sidebar {
+      width: 100%;
+    }
+  }
+</style>

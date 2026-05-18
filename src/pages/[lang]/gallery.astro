@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getLangFromUrl, useTranslations } from '../../utils/i18n';
+import { getGalleryItems } from '../../utils/content';
+import { getLangStaticPaths } from '../../utils/routing';
+
+export const getStaticPaths = getLangStaticPaths;
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const items = await getGalleryItems();
+---
+
+<BaseLayout lang={lang} title={t('gallery.title')}>
+  <div class="page container">
+    <h1 class="section-title">{t('gallery.title')}</h1>
+
+    {items.length > 0 ? (
+      <div class="gallery-grid">
+        {items.map((item) => (
+          <a href={item.data.image} class="gallery-item" target="_blank">
+            <img src={item.data.image} alt={item.data.title} loading="lazy" />
+            <div class="gallery-overlay">
+              <span class="gallery-title">{item.data.title}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    ) : (
+      <div class="empty-state">
+        <p>照片画廊正在准备中...</p>
+      </div>
+    )}
+  </div>
+</BaseLayout>
+
+<style>
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  .gallery-item {
+    position: relative;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+
+  .gallery-item:hover img {
+    transform: scale(1.08);
+  }
+
+  .gallery-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 40px 16px 16px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.6));
+    opacity: 0;
+    transition: opacity var(--transition);
+  }
+
+  .gallery-item:hover .gallery-overlay {
+    opacity: 1;
+  }
+
+  .gallery-title {
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 80px 0;
+    color: var(--color-text-secondary);
+  }
+</style>

@@ -1,0 +1,138 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { useTranslations } from '../utils/i18n';
+
+interface Props {
+  title: string;
+  description: string;
+  date: Date;
+  tags?: string[];
+  lang: string;
+}
+
+const { title, description, date, tags, lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<BaseLayout lang={lang} title={title} description={description}>
+  <article class="page container blog-post">
+    <header class="post-header">
+      <h1 class="post-title">{title}</h1>
+      <div class="post-meta">
+        <time datetime={date.toISOString()}>
+          {t('blog.publishedOn')} {date.toLocaleDateString(lang === 'zh' ? 'zh-CN' : 'en-US')}
+        </time>
+        {tags && tags.length > 0 && (
+          <div class="post-tags">
+            {tags.map((tag) => (
+              <span class="tag">{tag}</span>
+            ))}
+          </div>
+        )}
+      </div>
+    </header>
+    <div class="post-content">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .blog-post {
+    max-width: 750px;
+  }
+
+  .post-header {
+    margin-bottom: 40px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .post-title {
+    font-size: 2rem;
+    line-height: 1.3;
+    margin-bottom: 16px;
+  }
+
+  .post-meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+  }
+
+  .post-tags {
+    display: flex;
+    gap: 6px;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 2px 10px;
+    font-size: 0.8rem;
+    border-radius: 4px;
+    background: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+  }
+
+  .post-content {
+    font-size: 1.05rem;
+    line-height: 1.8;
+  }
+
+  .post-content :global(h2) {
+    font-size: 1.5rem;
+    margin: 32px 0 16px;
+  }
+
+  .post-content :global(h3) {
+    font-size: 1.25rem;
+    margin: 24px 0 12px;
+  }
+
+  .post-content :global(p) {
+    margin-bottom: 16px;
+  }
+
+  .post-content :global(ul), .post-content :global(ol) {
+    margin-bottom: 16px;
+    padding-left: 24px;
+  }
+
+  .post-content :global(li) {
+    margin-bottom: 8px;
+  }
+
+  .post-content :global(pre) {
+    margin: 16px 0;
+    padding: 16px;
+    border-radius: 8px;
+    background: var(--color-bg-secondary);
+    overflow-x: auto;
+    font-size: 0.9rem;
+  }
+
+  .post-content :global(code) {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+  }
+
+  .post-content :global(blockquote) {
+    border-left: 3px solid var(--color-accent);
+    padding-left: 16px;
+    margin: 16px 0;
+    color: var(--color-text-secondary);
+  }
+
+  .post-content :global(img) {
+    border-radius: 8px;
+    margin: 24px 0;
+  }
+
+  .post-content :global(a) {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+</style>

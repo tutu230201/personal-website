@@ -1,0 +1,173 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getLangFromUrl, useTranslations } from '../../utils/i18n';
+import { getLangStaticPaths } from '../../utils/routing';
+
+export const getStaticPaths = getLangStaticPaths;
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<BaseLayout lang={lang} title={t('resume.title')}>
+  <div class="page container resume-page">
+    <h1 class="section-title">{t('resume.title')}</h1>
+
+    <section class="resume-section">
+      <h2>{t('resume.experience')}</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-header">
+            <h3>高级软件工程师</h3>
+            <span class="timeline-date">2024 - 至今</span>
+          </div>
+          <p class="timeline-org">某某公司</p>
+          <ul class="timeline-desc">
+            <li>负责核心产品的架构设计与开发</li>
+            <li>带领 3 人团队完成多个重要项目</li>
+            <li>优化系统性能，提升 40% 响应速度</li>
+          </ul>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-header">
+            <h3>软件工程师</h3>
+            <span class="timeline-date">2022 - 2024</span>
+          </div>
+          <p class="timeline-org">某某公司</p>
+          <ul class="timeline-desc">
+            <li>参与公司核心产品的开发与维护</li>
+            <li>使用 React + TypeScript 重构前端应用</li>
+            <li>编写自动化测试，覆盖率达到 85%</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="resume-section">
+      <h2>{t('resume.education')}</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-header">
+            <h3>计算机科学与技术 本科</h3>
+            <span class="timeline-date">2018 - 2022</span>
+          </div>
+          <p class="timeline-org">某某大学</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="resume-section">
+      <h2>{t('resume.skills')}</h2>
+      <div class="skills-grid">
+        {[
+          { category: '前端', items: ['HTML/CSS', 'JavaScript', 'TypeScript', 'React', 'Vue', 'Astro'] },
+          { category: '后端', items: ['Node.js', 'Python', 'Java', 'Rust'] },
+          { category: '工具', items: ['Git', 'Docker', 'CI/CD', 'Linux'] },
+          { category: '数据库', items: ['MySQL', 'PostgreSQL', 'Redis'] },
+        ].map((group) => (
+          <div class="skill-group">
+            <h3>{group.category}</h3>
+            <div class="skill-items">
+              {group.items.map((skill) => (
+                <span class="skill-tag">{skill}</span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .resume-page {
+    max-width: 800px;
+  }
+
+  .resume-section {
+    margin-bottom: 48px;
+  }
+
+  .resume-section > h2 {
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .timeline-item {
+    padding-left: 20px;
+    border-left: 2px solid var(--color-border);
+  }
+
+  .timeline-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 4px;
+  }
+
+  .timeline-header h3 {
+    font-size: 1.1rem;
+  }
+
+  .timeline-date {
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+  }
+
+  .timeline-org {
+    color: var(--color-accent);
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+  }
+
+  .timeline-desc {
+    padding-left: 20px;
+    color: var(--color-text-secondary);
+    font-size: 0.95rem;
+  }
+
+  .timeline-desc li {
+    margin-bottom: 4px;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 24px;
+  }
+
+  .skill-group h3 {
+    font-size: 1rem;
+    margin-bottom: 10px;
+    color: var(--color-text-secondary);
+  }
+
+  .skill-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .skill-tag {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    background: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+  }
+
+  @media (max-width: 640px) {
+    .timeline-header {
+      flex-direction: column;
+    }
+  }
+</style>

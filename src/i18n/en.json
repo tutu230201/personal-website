@@ -1,0 +1,48 @@
+{
+  "site.title": "Personal Website",
+  "site.description": "Welcome to my personal website showcasing my projects, blog, and photography.",
+
+  "nav.home": "Home",
+  "nav.about": "About",
+  "nav.projects": "Projects",
+  "nav.blog": "Blog",
+  "nav.gallery": "Gallery",
+  "nav.resume": "Resume",
+  "nav.contact": "Contact",
+
+  "home.hero.title": "Hi, I'm",
+  "home.hero.subtitle": "Full-Stack Developer / Designer / Creator",
+  "home.hero.description": "Passionate about building valuable products with code and design.",
+  "home.featured.title": "Featured Projects",
+  "home.featured.viewAll": "View All",
+  "home.latest.title": "Latest Posts",
+
+  "about.title": "About Me",
+  "about.download": "Download Resume",
+
+  "projects.title": "My Projects",
+  "projects.viewProject": "View Project",
+  "projects.sourceCode": "Source Code",
+
+  "blog.title": "Blog",
+  "blog.readMore": "Read More",
+  "blog.tags": "Tags",
+  "blog.publishedOn": "Published on",
+
+  "gallery.title": "Photo Gallery",
+
+  "resume.title": "Resume",
+  "resume.experience": "Experience",
+  "resume.education": "Education",
+  "resume.skills": "Skills",
+
+  "contact.title": "Contact Me",
+  "contact.description": "Have any questions or collaboration ideas? Feel free to reach out.",
+  "contact.email": "Send Email",
+
+  "footer.copyright": "© 2026 All rights reserved",
+
+  "theme.light": "Light",
+  "theme.dark": "Dark",
+  "language.switch": "中文"
+}

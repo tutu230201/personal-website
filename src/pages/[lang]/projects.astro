@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getLangFromUrl, useTranslations } from '../../utils/i18n';
+import { getProjects } from '../../utils/content';
+import { getLangStaticPaths } from '../../utils/routing';
+
+export const getStaticPaths = getLangStaticPaths;
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const projects = await getProjects(lang);
+---
+
+<BaseLayout lang={lang} title={t('projects.title')}>
+  <div class="page container">
+    <h1 class="section-title">{t('projects.title')}</h1>
+
+    {projects.length > 0 ? (
+      <div class="projects-grid">
+        {projects.map((project) => (
+          <ProjectCard project={project} lang={lang} />
+        ))}
+      </div>
+    ) : (
+      <div class="empty-state">
+        <p>项目内容正在准备中...</p>
+      </div>
+    )}
+  </div>
+</BaseLayout>
+
+<style>
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 80px 0;
+    color: var(--color-text-secondary);
+  }
+</style>
