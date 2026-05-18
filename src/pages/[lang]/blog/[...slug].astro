@@ -1,44 +1,139 @@
 ---
-import BlogLayout from '../../../layouts/BlogPost.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { getLangFromUrl, useTranslations } from '../../../utils/i18n';
-import { getBlogPost } from '../../../utils/content';
-import type { GetStaticPathsResult } from 'astro';
 import { getCollection } from 'astro:content';
-import { LANGUAGES } from '../../../utils/routing';
 
-export async function getStaticPaths(): Promise<GetStaticPathsResult> {
+export async function getStaticPaths() {
   const blogEntries = await getCollection('blog');
-  const paths = [];
-
-  for (const entry of blogEntries) {
+  return blogEntries.map((entry) => {
     const segments = entry.slug.split('/');
-    const lang = segments[0];
-    const slug = segments.slice(1).join('/');
-
-    if (!LANGUAGES.includes(lang as any)) continue;
-
-    paths.push({
-      params: { lang, slug },
+    return {
+      params: { lang: segments[0], slug: segments.slice(1).join('/') },
       props: { entry },
-    });
-  }
-
-  return paths;
+    };
+  });
 }
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
-
 const { entry } = Astro.props;
 const { Content } = await entry.render();
 ---
 
-<BlogLayout
-  lang={lang}
-  title={entry.data.title}
-  description={entry.data.description}
-  date={entry.data.date}
-  tags={entry.data.tags}
->
-  <Content />
-</BlogLayout>
+<BaseLayout lang={lang} title={entry.data.title} description={entry.data.description}>
+  <article class="page container blog-post">
+    <header class="post-header">
+      <div class="post-meta">
+        <time datetime={entry.data.date.toISOString()}>
+          {entry.data.date.toLocaleDateString(lang === 'zh' ? 'zh-CN' : 'en-US')}
+        </time>
+        {entry.data.tags && (
+          <div class="post-tags">
+            {entry.data.tags.map((tag) => (
+              <span class="tag">{tag}</span>
+            ))}
+          </div>
+        )}
+      </div>
+      <h1 class="post-title">{entry.data.title}</h1>
+    </header>
+    <div class="post-content">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .blog-post { max-width: 700px; }
+
+  .post-header {
+    margin-bottom: 48px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .post-meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .post-meta time {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .post-tags { display: flex; gap: 6px; }
+
+  .post-title {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+  }
+
+  .post-content {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+  }
+
+  .post-content :global(h2) {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+    margin: 40px 0 16px;
+  }
+
+  .post-content :global(h3) {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 28px 0 12px;
+  }
+
+  .post-content :global(p) { margin-bottom: 20px; }
+  .post-content :global(ul), .post-content :global(ol) { margin-bottom: 20px; padding-left: 24px; }
+  .post-content :global(li) { margin-bottom: 8px; }
+
+  .post-content :global(pre) {
+    margin: 20px 0;
+    padding: 20px;
+    border-radius: var(--radius-md);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    overflow-x: auto;
+    font-size: 0.88rem;
+  }
+
+  .post-content :global(code) { font-family: var(--font-mono); font-size: 0.9em; }
+
+  .post-content :global(p > code) {
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .post-content :global(blockquote) {
+    border-left: 3px solid var(--text-muted);
+    padding: 16px 24px;
+    margin: 24px 0;
+    background: var(--bg-secondary);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  }
+
+  .post-content :global(img) {
+    border-radius: var(--radius-md);
+    margin: 32px 0;
+  }
+
+  .post-content :global(a) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

@@ -2,9 +2,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getLangFromUrl, useTranslations } from '../../utils/i18n';
 import { getGalleryItems } from '../../utils/content';
-import { getLangStaticPaths } from '../../utils/routing';
 
-export const getStaticPaths = getLangStaticPaths;
+export const getStaticPaths = () => ['zh', 'en'].map((lang) => ({ params: { lang } }));
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -16,24 +15,17 @@ const items = await getGalleryItems();
     <div class="page-header">
       <p class="section-label">Gallery</p>
       <h1 class="page-title"><span class="gradient-text">照片画廊</span></h1>
-      <p class="page-desc">
-        用镜头记录生活中的美好瞬间。
-      </p>
+      <p class="page-desc">用镜头记录生活中的美好瞬间。</p>
     </div>
 
     {items.length > 0 ? (
       <div class="gallery-grid">
         {items.map((item) => (
           <div class="gallery-item card">
-            <a href={item.data.image} class="gallery-link" target="_blank">
+            <a href={item.data.image} target="_blank">
               <img src={item.data.image} alt={item.data.title} loading="lazy" />
               <div class="gallery-overlay">
-                <div class="gallery-info">
-                  <span class="gallery-title">{item.data.title}</span>
-                  {item.data.description && (
-                    <span class="gallery-desc">{item.data.description}</span>
-                  )}
-                </div>
+                <span class="gallery-title">{item.data.title}</span>
               </div>
             </a>
           </div>
@@ -41,30 +33,14 @@ const items = await getGalleryItems();
       </div>
     ) : (
       <div class="empty-state">
-        <p>照片画廊正在准备中...</p>
+        <p class="text-secondary">照片画廊正在准备中...</p>
       </div>
     )}
   </div>
 </BaseLayout>
 
 <style>
-  .page-header {
-    max-width: 600px;
-    margin-bottom: 60px;
-  }
-
-  .page-title {
-    font-size: clamp(2rem, 5vw, 3rem);
-    font-weight: 900;
-    letter-spacing: -0.04em;
-    margin-bottom: 16px;
-  }
-
-  .page-desc {
-    font-size: 1.05rem;
-    color: var(--text-secondary);
-    line-height: 1.7;
-  }
+  .page-header { max-width: 560px; margin-bottom: 56px; }
 
   .gallery-grid {
     columns: 3;
@@ -79,70 +55,46 @@ const items = await getGalleryItems();
     background: var(--bg-secondary);
   }
 
-  .gallery-link {
+  .gallery-item a {
     display: block;
     position: relative;
     overflow: hidden;
   }
 
-  .gallery-link img {
+  .gallery-item img {
     width: 100%;
     display: block;
     transition: transform 0.5s var(--ease-out);
   }
 
   .gallery-item:hover img {
-    transform: scale(1.05);
+    transform: scale(1.04);
   }
 
   .gallery-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(transparent 40%, rgba(0,0,0,0.8));
+    background: linear-gradient(transparent 50%, rgba(0,0,0,0.7));
     display: flex;
     align-items: flex-end;
-    padding: 24px;
+    padding: 20px;
     opacity: 0;
-    transition: opacity var(--transition);
+    transition: opacity 0.3s ease;
   }
 
-  .gallery-item:hover .gallery-overlay {
-    opacity: 1;
-  }
-
-  .gallery-info {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
 
   .gallery-title {
     color: #fff;
-    font-weight: 700;
-    font-size: 1rem;
-  }
-
-  .gallery-desc {
-    color: rgba(255, 255, 255, 0.7);
-    font-size: 0.85rem;
+    font-weight: 600;
+    font-size: 0.9rem;
   }
 
   .empty-state {
     text-align: center;
     padding: 100px 0;
-    color: var(--text-muted);
-    font-size: 1.1rem;
   }
 
-  @media (max-width: 900px) {
-    .gallery-grid {
-      columns: 2;
-    }
-  }
-
-  @media (max-width: 500px) {
-    .gallery-grid {
-      columns: 1;
-    }
-  }
+  @media (max-width: 900px) { .gallery-grid { columns: 2; } }
+  @media (max-width: 500px) { .gallery-grid { columns: 1; } }
 </style>

@@ -6,10 +6,12 @@ type TranslationMap = Record<string, string>;
 
 const translations: Record<string, TranslationMap> = { zh, en };
 
-export function getLangFromUrl(url: URL): string {
+export const LANGUAGES = ['zh', 'en'] as const;
+export type Lang = (typeof LANGUAGES)[number];
+
+export function getLangFromUrl(url: URL): Lang {
   const [, lang] = url.pathname.split('/');
-  if (lang === 'en') return 'en';
-  return 'zh';
+  return lang === 'en' ? 'en' : 'zh';
 }
 
 export function useTranslations(lang: string) {
@@ -19,9 +21,14 @@ export function useTranslations(lang: string) {
   };
 }
 
+// Always returns /zh/... or /en/...
 export function localizePath(path: string, lang: string): string {
-  if (lang === 'zh') return path;
-  return `/${lang}${path === '/' ? '' : path}`;
+  const p = path === '/' ? '' : path;
+  return `/${lang}${p}`;
+}
+
+export function getLangStaticPaths() {
+  return LANGUAGES.map((lang) => ({ params: { lang } }));
 }
 
 export function filterByLang<T extends { data: { lang?: string } }>(

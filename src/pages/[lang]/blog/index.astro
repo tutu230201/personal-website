@@ -2,9 +2,8 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { getLangFromUrl, useTranslations, localizePath } from '../../../utils/i18n';
 import { getBlogPosts, getBlogTags } from '../../../utils/content';
-import { getLangStaticPaths } from '../../../utils/routing';
 
-export const getStaticPaths = getLangStaticPaths;
+export const getStaticPaths = () => ['zh', 'en'].map((lang) => ({ params: { lang } }));
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -19,7 +18,7 @@ const tags = await getBlogTags(lang);
       <p class="section-label">Writing</p>
       <h1 class="page-title"><span class="gradient-text">博客</span></h1>
       <p class="page-desc">
-        记录思考、分享技术。每一篇文章都是学习过程中的一个注脚。
+        记录学习过程中的思考与技术实践。
       </p>
     </div>
 
@@ -42,17 +41,14 @@ const tags = await getBlogTags(lang);
                   </div>
                   <h2 class="post-title">{post.data.title}</h2>
                   <p class="post-desc">{post.data.description}</p>
-                  <div class="read-more">
-                    {t('blog.readMore')}
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                  </div>
+                  <span class="read-more">阅读更多 →</span>
                 </article>
               </a>
             ))}
           </div>
         ) : (
           <div class="empty-state">
-            <p>博客文章正在准备中...</p>
+            <p class="text-secondary">文章正在准备中...</p>
           </div>
         )}
       </div>
@@ -73,21 +69,8 @@ const tags = await getBlogTags(lang);
 
 <style>
   .page-header {
-    max-width: 600px;
-    margin-bottom: 60px;
-  }
-
-  .page-title {
-    font-size: clamp(2rem, 5vw, 3rem);
-    font-weight: 900;
-    letter-spacing: -0.04em;
-    margin-bottom: 16px;
-  }
-
-  .page-desc {
-    font-size: 1.05rem;
-    color: var(--text-secondary);
-    line-height: 1.7;
+    max-width: 560px;
+    margin-bottom: 56px;
   }
 
   .blog-layout {
@@ -95,10 +78,7 @@ const tags = await getBlogTags(lang);
     gap: 60px;
   }
 
-  .blog-main {
-    flex: 1;
-    min-width: 0;
-  }
+  .blog-main { flex: 1; min-width: 0; }
 
   .post-list {
     display: flex;
@@ -113,7 +93,7 @@ const tags = await getBlogTags(lang);
   }
 
   .post-card:hover {
-    border-color: rgba(129, 140, 248, 0.3);
+    border-color: var(--border-hover);
   }
 
   .post-card-header {
@@ -129,64 +109,47 @@ const tags = await getBlogTags(lang);
     font-weight: 500;
   }
 
-  .post-tags {
-    display: flex;
-    gap: 6px;
-  }
+  .post-tags { display: flex; gap: 6px; }
 
   .post-title {
-    font-size: 1.25rem;
+    font-size: 1.2rem;
     font-weight: 700;
     letter-spacing: -0.02em;
     margin-bottom: 8px;
-    transition: color var(--transition);
-  }
-
-  .post-card:hover .post-title {
-    color: var(--accent-color);
   }
 
   .post-desc {
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     color: var(--text-secondary);
     line-height: 1.6;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
 
   .read-more {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
     font-size: 0.85rem;
     font-weight: 600;
-    color: var(--accent-color);
+    color: var(--text-muted);
   }
 
   .blog-sidebar {
-    width: 240px;
+    width: 220px;
     flex-shrink: 0;
   }
 
   .sidebar-title {
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.08em;
     color: var(--text-muted);
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
 
-  .tag-cloud {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
+  .tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
 
   .empty-state {
     text-align: center;
     padding: 100px 0;
-    color: var(--text-muted);
-    font-size: 1.1rem;
   }
 
   @media (max-width: 768px) {
@@ -194,9 +157,6 @@ const tags = await getBlogTags(lang);
       flex-direction: column;
       gap: 40px;
     }
-
-    .blog-sidebar {
-      width: 100%;
-    }
+    .blog-sidebar { width: 100%; }
   }
 </style>

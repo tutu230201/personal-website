@@ -1,9 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getLangFromUrl, useTranslations } from '../../utils/i18n';
-import { getLangStaticPaths } from '../../utils/routing';
 
-export const getStaticPaths = getLangStaticPaths;
+export const getStaticPaths = () => ['zh', 'en'].map((lang) => ({ params: { lang } }));
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -14,9 +13,7 @@ const t = useTranslations(lang);
     <div class="page-header">
       <p class="section-label">Resume</p>
       <h1 class="page-title"><span class="gradient-text">简历</span></h1>
-      <p class="page-desc">
-        我的职业经历和技能概览。
-      </p>
+      <p class="page-desc">我的职业经历和技能概览。</p>
     </div>
 
     <div class="resume-grid">
@@ -28,14 +25,14 @@ const t = useTranslations(lang);
             <div class="timeline-marker"></div>
             <div class="timeline-card card">
               <div class="timeline-header">
-                <h3>高级软件工程师</h3>
-                <span class="timeline-date">2024 — 至今</span>
+                <h3>软件工程师</h3>
+                <span class="timeline-date">2025 — 至今</span>
               </div>
-              <p class="timeline-org">某某公司</p>
-              <ul class="timeline-achievements">
-                <li>负责核心产品的架构设计与开发</li>
-                <li>带领 3 人团队完成多个重要项目</li>
-                <li>优化系统性能，提升 40% 响应速度</li>
+              <p class="timeline-org">某某科技公司</p>
+              <ul class="timeline-list">
+                <li>参与公司核心 Web 产品的开发与维护</li>
+                <li>负责前端架构优化，提升页面加载性能</li>
+                <li>参与代码审查，推动团队编码规范</li>
               </ul>
             </div>
           </div>
@@ -43,14 +40,14 @@ const t = useTranslations(lang);
             <div class="timeline-marker"></div>
             <div class="timeline-card card">
               <div class="timeline-header">
-                <h3>软件工程师</h3>
-                <span class="timeline-date">2022 — 2024</span>
+                <h3>初级开发工程师</h3>
+                <span class="timeline-date">2024 — 2025</span>
               </div>
               <p class="timeline-org">某某公司</p>
-              <ul class="timeline-achievements">
-                <li>参与公司核心产品的开发与维护</li>
-                <li>使用 React + TypeScript 重构前端应用</li>
-                <li>编写自动化测试，覆盖率达到 85%</li>
+              <ul class="timeline-list">
+                <li>负责业务模块的前后端开发</li>
+                <li>学习并实践前后端分离架构</li>
+                <li>参与技术分享和团队文档建设</li>
               </ul>
             </div>
           </div>
@@ -66,7 +63,7 @@ const t = useTranslations(lang);
             <div class="timeline-card card">
               <div class="timeline-header">
                 <h3>计算机科学与技术 本科</h3>
-                <span class="timeline-date">2018 — 2022</span>
+                <span class="timeline-date">2020 — 2024</span>
               </div>
               <p class="timeline-org">某某大学</p>
             </div>
@@ -80,8 +77,8 @@ const t = useTranslations(lang);
         <div class="skills-grid">
           {[
             { category: '前端', items: ['HTML/CSS', 'JavaScript', 'TypeScript', 'React', 'Vue', 'Astro'] },
-            { category: '后端', items: ['Node.js', 'Python', 'Java', 'Rust'] },
-            { category: '工具', items: ['Git', 'Docker', 'CI/CD', 'Linux'] },
+            { category: '后端', items: ['Node.js', 'Python', 'Java'] },
+            { category: '工具', items: ['Git', 'Docker', 'Linux', 'CI/CD'] },
             { category: '数据库', items: ['MySQL', 'PostgreSQL', 'Redis'] },
           ].map((group) => (
             <div class="skill-group card">
@@ -100,52 +97,34 @@ const t = useTranslations(lang);
 </BaseLayout>
 
 <style>
-  .page-header {
-    max-width: 600px;
-    margin-bottom: 60px;
-  }
-
-  .page-title {
-    font-size: clamp(2rem, 5vw, 3rem);
-    font-weight: 900;
-    letter-spacing: -0.04em;
-    margin-bottom: 16px;
-  }
-
-  .page-desc {
-    font-size: 1.05rem;
-    color: var(--text-secondary);
-    line-height: 1.7;
-  }
+  .page-header { max-width: 560px; margin-bottom: 56px; }
 
   .resume-grid {
     display: flex;
     flex-direction: column;
-    gap: 60px;
+    gap: 56px;
     max-width: 800px;
   }
 
   .subsection-title {
-    font-size: 1.3rem;
+    font-size: 1.15rem;
     font-weight: 700;
     letter-spacing: -0.02em;
-    margin-bottom: 24px;
-    padding-bottom: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
     border-bottom: 1px solid var(--border-color);
   }
 
   .timeline {
     position: relative;
-    padding-left: 32px;
+    padding-left: 28px;
   }
 
   .timeline::before {
     content: '';
     position: absolute;
-    left: 6px;
-    top: 12px;
-    bottom: 12px;
-    width: 2px;
+    left: 5px; top: 10px; bottom: 10px;
+    width: 1px;
     background: var(--border-color);
   }
 
@@ -156,10 +135,8 @@ const t = useTranslations(lang);
 
   .timeline-marker {
     position: absolute;
-    left: -32px;
-    top: 14px;
-    width: 14px;
-    height: 14px;
+    left: -28px; top: 12px;
+    width: 12px; height: 12px;
     border-radius: 50%;
     background: var(--bg-primary);
     border: 2px solid var(--border-color);
@@ -167,14 +144,11 @@ const t = useTranslations(lang);
   }
 
   .timeline-item:first-child .timeline-marker {
-    border-color: var(--accent-color);
-    background: var(--accent-color);
-    box-shadow: 0 0 0 4px rgba(129, 140, 248, 0.15);
+    border-color: var(--text-primary);
+    background: var(--text-primary);
   }
 
-  .timeline-card {
-    padding: 24px;
-  }
+  .timeline-card { padding: 24px; }
 
   .timeline-header {
     display: flex;
@@ -185,7 +159,7 @@ const t = useTranslations(lang);
   }
 
   .timeline-header h3 {
-    font-size: 1.05rem;
+    font-size: 1rem;
     font-weight: 700;
     letter-spacing: -0.02em;
   }
@@ -193,51 +167,43 @@ const t = useTranslations(lang);
   .timeline-date {
     font-size: 0.8rem;
     font-weight: 600;
-    color: var(--accent-color);
+    color: var(--text-muted);
     white-space: nowrap;
   }
 
   .timeline-org {
     color: var(--text-secondary);
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     margin-bottom: 12px;
   }
 
-  .timeline-achievements {
+  .timeline-list {
     padding-left: 20px;
     color: var(--text-muted);
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     line-height: 1.7;
   }
 
-  .timeline-achievements li {
-    margin-bottom: 4px;
-  }
+  .timeline-list li { margin-bottom: 4px; }
 
   .skills-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 16px;
+    gap: 12px;
   }
 
-  .skill-group {
-    padding: 24px;
-  }
+  .skill-group { padding: 24px; }
 
   .skill-category {
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.08em;
     color: var(--text-muted);
     margin-bottom: 14px;
   }
 
-  .skill-items {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
+  .skill-items { display: flex; flex-wrap: wrap; gap: 6px; }
 
   .skill-tag {
     display: inline-block;
@@ -248,28 +214,14 @@ const t = useTranslations(lang);
     background: var(--bg-secondary);
     border: 1px solid var(--border-color);
     color: var(--text-secondary);
-    transition: all var(--transition);
   }
 
-  .skill-tag:hover {
-    border-color: var(--accent-color);
-    color: var(--accent-color);
-  }
-
-  @media (max-width: 640px) {
-    .timeline-header {
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .skills-grid {
-      grid-template-columns: 1fr 1fr;
-    }
+  @media (max-width: 600px) {
+    .timeline-header { flex-direction: column; gap: 4px; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
   }
 
   @media (max-width: 400px) {
-    .skills-grid {
-      grid-template-columns: 1fr;
-    }
+    .skills-grid { grid-template-columns: 1fr; }
   }
 </style>

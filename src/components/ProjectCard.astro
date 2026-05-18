@@ -1,5 +1,5 @@
 ---
-import { useTranslations, localizePath } from '../utils/i18n';
+import { useTranslations } from '../utils/i18n';
 import type { Project } from '../utils/content';
 
 interface Props {
@@ -10,12 +10,11 @@ interface Props {
 const { project, lang } = Astro.props;
 const t = useTranslations(lang);
 const { data } = project;
-const isLarge = data.featured;
 ---
 
 <a
   href={data.url || '#'}
-  class={`project-card card ${isLarge ? 'large' : ''}`}
+  class="project-card card"
   target={data.url ? '_blank' : undefined}
   rel={data.url ? 'noopener noreferrer' : undefined}
 >
@@ -24,13 +23,8 @@ const isLarge = data.featured;
       {data.image ? (
         <img src={data.image} alt={data.title} loading="lazy" />
       ) : (
-        <div class="card-placeholder">
-          <div class="placeholder-shimmer"></div>
-        </div>
+        <div class="card-placeholder"></div>
       )}
-      <div class="card-overlay">
-        <span class="card-overlay-text">{t('projects.viewProject')}</span>
-      </div>
     </div>
     <div class="card-body">
       <h3 class="card-title">{data.title}</h3>
@@ -43,12 +37,7 @@ const isLarge = data.featured;
         </div>
       )}
       <div class="card-footer">
-        {data.github && (
-          <span class="card-link">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-            Code
-          </span>
-        )}
+        <span class="card-link-text">查看详情 →</span>
       </div>
     </div>
   </article>
@@ -60,14 +49,10 @@ const isLarge = data.featured;
     color: var(--text-primary);
   }
 
-  .project-card.large {
-    border-color: rgba(129, 140, 248, 0.2);
-  }
-
   .card-image {
-    position: relative;
     aspect-ratio: 16 / 9;
     overflow: hidden;
+    background: var(--bg-secondary);
   }
 
   .card-image img {
@@ -78,54 +63,13 @@ const isLarge = data.featured;
   }
 
   .project-card:hover .card-image img {
-    transform: scale(1.05);
+    transform: scale(1.04);
   }
 
   .card-placeholder {
     width: 100%;
     height: 100%;
-    background: var(--bg-elevated);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .placeholder-shimmer {
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent 0%, rgba(129, 140, 248, 0.05) 50%, transparent 100%);
-    background-size: 200% 100%;
-    animation: shimmer 2s infinite;
-  }
-
-  @keyframes shimmer {
-    0% { background-position: 200% 0; }
-    100% { background-position: -200% 0; }
-  }
-
-  .card-overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.5);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    transition: opacity var(--transition);
-  }
-
-  .project-card:hover .card-overlay {
-    opacity: 1;
-  }
-
-  .card-overlay-text {
-    padding: 10px 20px;
-    border-radius: 100px;
-    background: rgba(255, 255, 255, 0.15);
-    backdrop-filter: blur(10px);
-    font-size: 0.85rem;
-    font-weight: 500;
-    color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: linear-gradient(135deg, var(--bg-secondary), var(--bg-elevated));
   }
 
   .card-body {
@@ -133,16 +77,16 @@ const isLarge = data.featured;
   }
 
   .card-title {
-    font-size: 1.15rem;
+    font-size: 1.1rem;
     font-weight: 700;
     letter-spacing: -0.02em;
     margin-bottom: 8px;
   }
 
   .card-desc {
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     color: var(--text-secondary);
-    line-height: 1.5;
+    line-height: 1.55;
     margin-bottom: 16px;
   }
 
@@ -154,22 +98,18 @@ const isLarge = data.featured;
   }
 
   .card-footer {
-    display: flex;
-    gap: 16px;
     padding-top: 16px;
     border-top: 1px solid var(--border-color);
   }
 
-  .card-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
+  .card-link-text {
     font-size: 0.85rem;
+    font-weight: 600;
     color: var(--text-muted);
-    transition: color var(--transition);
+    transition: color 0.2s ease;
   }
 
-  .card-link:hover {
+  .project-card:hover .card-link-text {
     color: var(--text-primary);
   }
 </style>

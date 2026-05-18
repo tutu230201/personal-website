@@ -17,31 +17,21 @@ const navItems = [
   { href: localizePath('/contact', lang), label: t('nav.contact') },
 ];
 
-const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '/en/';
-const homePath = isHome ? '.' : localizePath('/', lang);
+const homePath = localizePath('/', lang);
 ---
 
 <header class="header">
   <nav class="nav container">
     <a href={homePath} class="logo">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-        <defs>
-          <linearGradient id="logoGrad" x1="0" y1="0" x2="24" y2="24">
-            <stop offset="0%" stop-color="#818cf8"/>
-            <stop offset="100%" stop-color="#c084fc"/>
-          </linearGradient>
-        </defs>
-        <circle cx="12" cy="12" r="10" stroke="url(#logoGrad)" stroke-width="2"/>
-        <circle cx="12" cy="12" r="4" fill="url(#logoGrad)"/>
-      </svg>
-      <span>{t('site.title')}</span>
+      <div class="logo-dot"></div>
+      {t('site.title')}
     </a>
 
     <div class="nav-links">
       {navItems.map((item) => (
         <a
           href={item.href}
-          classList={{ 'nav-link': true, active: Astro.url.pathname.startsWith(item.href) && item.href !== homePath }}
+          classList={{ 'nav-link': true, active: Astro.url.pathname === item.href }}
         >
           {item.label}
         </a>
@@ -53,82 +43,86 @@ const homePath = isHome ? '.' : localizePath('/', lang);
         {lang === 'zh' ? 'EN' : '中'}
       </button>
       <button class="theme-toggle" aria-label="Toggle theme">
-        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
         </svg>
-        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
         </svg>
       </button>
     </div>
 
     <button class="mobile-menu-btn" aria-label="Menu">
-      <span></span>
-      <span></span>
-      <span></span>
+      <span></span><span></span><span></span>
     </button>
   </nav>
 </header>
 
 <script>
-  document.querySelector('.mobile-menu-btn')?.addEventListener('click', () => {
-    document.querySelector('.nav-links')?.classList.toggle('open');
-  });
-
-  const langBtn = document.querySelector('.lang-toggle');
-  if (langBtn) {
-    langBtn.addEventListener('click', () => {
-      const path = window.location.pathname;
-      if (path.startsWith('/en')) {
-        window.location.href = path.replace(/^\/en/, '') || '/';
-      } else {
-        window.location.href = '/en' + (path === '/' ? '' : path);
-      }
-    });
-  }
-
-  const themeBtn = document.querySelector('.theme-toggle');
+  // Theme initialization
+  const themeBtn = document.querySelector('.theme-toggle') as HTMLElement;
+  const isDark = document.documentElement.getAttribute('data-theme') !== 'dark';
   if (themeBtn) {
-    const isDark = document.documentElement.getAttribute('data-theme') !== 'dark';
-    themeBtn.querySelector('.icon-sun')?.style.setProperty('display', isDark ? 'block' : 'none');
-    themeBtn.querySelector('.icon-moon')?.style.setProperty('display', isDark ? 'none' : 'block');
-
+    const sunIcon = themeBtn.querySelector('.icon-sun') as HTMLElement;
+    const moonIcon = themeBtn.querySelector('.icon-moon') as HTMLElement;
+    if (isDark) {
+      sunIcon.style.display = 'block';
+      moonIcon.style.display = 'none';
+    } else {
+      sunIcon.style.display = 'none';
+      moonIcon.style.display = 'block';
+    }
     themeBtn.addEventListener('click', () => {
       const current = document.documentElement.getAttribute('data-theme');
       const next = current === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
       localStorage.setItem('theme', next);
-      themeBtn.querySelector('.icon-sun')?.style.setProperty('display', next === 'dark' ? 'block' : 'none');
-      themeBtn.querySelector('.icon-moon')?.style.setProperty('display', next === 'dark' ? 'none' : 'block');
+      sunIcon.style.display = next === 'dark' ? 'block' : 'none';
+      moonIcon.style.display = next === 'dark' ? 'none' : 'block';
     });
   }
+
+  // Language toggle
+  const langBtn = document.querySelector('.lang-toggle');
+  if (langBtn) {
+    langBtn.addEventListener('click', () => {
+      const path = window.location.pathname;
+      if (path.startsWith('/zh')) {
+        window.location.href = path.replace(/^\/zh/, '/en');
+      } else {
+        window.location.href = path.replace(/^\/en/, '/zh');
+      }
+    });
+  }
+
+  // Mobile menu
+  document.querySelector('.mobile-menu-btn')?.addEventListener('click', () => {
+    document.querySelector('.nav-links')?.classList.toggle('open');
+  });
 </script>
 
 <style>
   .header {
     position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
+    top: 0; left: 0; right: 0;
     height: var(--nav-height);
-    background: var(--nav-bg);
+    background: rgba(0, 0, 0, 0.6);
     backdrop-filter: saturate(180%) blur(20px);
     -webkit-backdrop-filter: saturate(180%) blur(20px);
     border-bottom: 1px solid var(--border-color);
     z-index: 100;
-    transition: background 0.3s ease;
+    transition: background 0.4s ease;
   }
 
   [data-theme='light'] .header {
-    --nav-bg: rgba(255, 255, 255, 0.8);
-    background: var(--nav-bg);
+    background: rgba(255, 255, 255, 0.7);
   }
 
   .nav {
     display: flex;
     align-items: center;
     height: 100%;
-    gap: 40px;
+    gap: 48px;
   }
 
   .logo {
@@ -136,10 +130,17 @@ const homePath = isHome ? '.' : localizePath('/', lang);
     align-items: center;
     gap: 10px;
     font-weight: 700;
-    font-size: 1rem;
+    font-size: 0.95rem;
     letter-spacing: -0.02em;
     color: var(--text-primary);
     flex-shrink: 0;
+  }
+
+  .logo-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--text-primary);
   }
 
   .nav-links {
@@ -149,16 +150,16 @@ const homePath = isHome ? '.' : localizePath('/', lang);
   }
 
   .nav-link {
-    padding: 8px 16px;
-    font-size: 0.875rem;
+    padding: 8px 14px;
+    font-size: 0.85rem;
     font-weight: 500;
     color: var(--text-muted);
     border-radius: var(--radius-sm);
-    transition: all var(--transition);
+    transition: all 0.2s ease;
   }
 
   .nav-link:hover {
-    color: var(--text-primary);
+    color: var(--text-secondary);
   }
 
   .nav-link.active {
@@ -168,7 +169,7 @@ const homePath = isHome ? '.' : localizePath('/', lang);
 
   .nav-actions {
     display: flex;
-    gap: 8px;
+    gap: 6px;
     align-items: center;
     flex-shrink: 0;
   }
@@ -177,22 +178,22 @@ const homePath = isHome ? '.' : localizePath('/', lang);
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
     background: none;
     border: 1px solid var(--border-color);
     border-radius: var(--radius-sm);
     cursor: pointer;
     color: var(--text-secondary);
-    transition: all var(--transition);
-    font-size: 0.85rem;
+    transition: all 0.2s ease;
+    font-size: 0.8rem;
     font-weight: 600;
     font-family: var(--font-sans);
   }
 
   .lang-toggle {
     width: auto !important;
-    padding: 0 12px !important;
+    padding: 0 10px !important;
   }
 
   .nav-actions button:hover {
@@ -216,11 +217,10 @@ const homePath = isHome ? '.' : localizePath('/', lang);
 
   .mobile-menu-btn span {
     display: block;
-    width: 20px;
-    height: 2px;
+    width: 18px;
+    height: 1.5px;
     background: var(--text-primary);
     border-radius: 2px;
-    transition: all 0.3s ease;
   }
 
   @media (max-width: 768px) {
@@ -228,13 +228,11 @@ const homePath = isHome ? '.' : localizePath('/', lang);
       display: none;
       position: fixed;
       top: var(--nav-height);
-      left: 0;
-      right: 0;
-      bottom: 0;
+      left: 0; right: 0; bottom: 0;
       background: var(--bg-primary);
       flex-direction: column;
-      padding: 24px;
-      gap: 4px;
+      padding: 24px 20px;
+      gap: 2px;
     }
 
     .nav-links.open {
@@ -244,6 +242,7 @@ const homePath = isHome ? '.' : localizePath('/', lang);
     .nav-link {
       padding: 14px 16px;
       font-size: 1rem;
+      border-radius: var(--radius-md);
     }
 
     .mobile-menu-btn {

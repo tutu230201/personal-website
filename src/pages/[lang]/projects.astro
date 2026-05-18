@@ -3,9 +3,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import { getLangFromUrl, useTranslations } from '../../utils/i18n';
 import { getProjects } from '../../utils/content';
-import { getLangStaticPaths } from '../../utils/routing';
 
-export const getStaticPaths = getLangStaticPaths;
+export const getStaticPaths = () => ['zh', 'en'].map((lang) => ({ params: { lang } }));
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -18,7 +17,7 @@ const projects = await getProjects(lang);
       <p class="section-label">Portfolio</p>
       <h1 class="page-title"><span class="gradient-text">我的项目</span></h1>
       <p class="page-desc">
-        这里展示我参与和主导的项目。每个项目都代表着一段探索和成长的过程。
+        这里展示我参与和独立完成的项目。每个项目都是一段学习和成长的历程。
       </p>
     </div>
 
@@ -30,7 +29,7 @@ const projects = await getProjects(lang);
       </div>
     ) : (
       <div class="empty-state">
-        <p>项目内容正在准备中...</p>
+        <p class="text-secondary">项目内容正在准备中...</p>
       </div>
     )}
   </div>
@@ -38,37 +37,22 @@ const projects = await getProjects(lang);
 
 <style>
   .page-header {
-    max-width: 600px;
-    margin-bottom: 60px;
-  }
-
-  .page-title {
-    font-size: clamp(2rem, 5vw, 3rem);
-    font-weight: 900;
-    letter-spacing: -0.04em;
-    margin-bottom: 16px;
-  }
-
-  .page-desc {
-    font-size: 1.05rem;
-    color: var(--text-secondary);
-    line-height: 1.7;
+    max-width: 560px;
+    margin-bottom: 56px;
   }
 
   .projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 16px;
   }
 
   .empty-state {
     text-align: center;
     padding: 100px 0;
-    color: var(--text-muted);
-    font-size: 1.1rem;
   }
 
-  @media (max-width: 640px) {
+  @media (max-width: 600px) {
     .projects-grid {
       grid-template-columns: 1fr;
     }
