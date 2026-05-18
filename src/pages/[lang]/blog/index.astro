@@ -9,35 +9,43 @@ export const getStaticPaths = getLangStaticPaths;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
-let page = 1;
-const pageSize = 10;
-
 const posts = await getBlogPosts(lang);
 const tags = await getBlogTags(lang);
-const paginatedPosts = posts.slice(0, page * pageSize);
 ---
 
 <BaseLayout lang={lang} title={t('blog.title')}>
   <div class="page container">
-    <h1 class="section-title">{t('blog.title')}</h1>
+    <div class="page-header">
+      <p class="section-label">Writing</p>
+      <h1 class="page-title"><span class="gradient-text">博客</span></h1>
+      <p class="page-desc">
+        记录思考、分享技术。每一篇文章都是学习过程中的一个注脚。
+      </p>
+    </div>
 
     <div class="blog-layout">
       <div class="blog-main">
-        {paginatedPosts.length > 0 ? (
+        {posts.length > 0 ? (
           <div class="post-list">
-            {paginatedPosts.map((post) => (
-              <a href={localizePath(`/blog/${post.slug}`, lang)} class="post-card">
+            {posts.map((post) => (
+              <a href={localizePath(`/blog/${post.slug}`, lang)} class="post-card card">
                 <article>
-                  <time class="post-date">{post.data.date.toLocaleDateString(lang === 'zh' ? 'zh-CN' : 'en-US')}</time>
+                  <div class="post-card-header">
+                    <time class="post-date">{post.data.date.toLocaleDateString(lang === 'zh' ? 'zh-CN' : 'en-US')}</time>
+                    {post.data.tags && post.data.tags.length > 0 && (
+                      <div class="post-tags">
+                        {post.data.tags.slice(0, 3).map((tag) => (
+                          <span class="tag">{tag}</span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
                   <h2 class="post-title">{post.data.title}</h2>
                   <p class="post-desc">{post.data.description}</p>
-                  {post.data.tags && post.data.tags.length > 0 && (
-                    <div class="post-tags">
-                      {post.data.tags.map((tag) => (
-                        <span class="tag">{tag}</span>
-                      ))}
-                    </div>
-                  )}
+                  <div class="read-more">
+                    {t('blog.readMore')}
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                  </div>
                 </article>
               </a>
             ))}
@@ -51,7 +59,7 @@ const paginatedPosts = posts.slice(0, page * pageSize);
 
       {tags.length > 0 && (
         <aside class="blog-sidebar">
-          <h3>{t('blog.tags')}</h3>
+          <h3 class="sidebar-title">标签</h3>
           <div class="tag-cloud">
             {tags.map((tag) => (
               <span class="tag">{tag}</span>
@@ -64,9 +72,27 @@ const paginatedPosts = posts.slice(0, page * pageSize);
 </BaseLayout>
 
 <style>
+  .page-header {
+    max-width: 600px;
+    margin-bottom: 60px;
+  }
+
+  .page-title {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    margin-bottom: 16px;
+  }
+
+  .page-desc {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
   .blog-layout {
     display: flex;
-    gap: 40px;
+    gap: 60px;
   }
 
   .blog-main {
@@ -77,85 +103,96 @@ const paginatedPosts = posts.slice(0, page * pageSize);
   .post-list {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 12px;
   }
 
   .post-card {
     display: block;
-    padding: 24px;
-    border: 1px solid var(--color-border);
-    border-radius: 12px;
-    transition: all var(--transition);
-    color: var(--color-text);
+    padding: 28px 32px;
+    color: var(--text-primary);
   }
 
   .post-card:hover {
-    border-color: var(--color-accent);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-color: rgba(129, 140, 248, 0.3);
   }
 
-  [data-theme='dark'] .post-card:hover {
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  .post-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
   }
 
   .post-date {
-    font-size: 0.85rem;
-    color: var(--color-text-secondary);
-  }
-
-  .post-title {
-    font-size: 1.3rem;
-    margin: 8px 0 12px;
-  }
-
-  .post-desc {
-    font-size: 0.95rem;
-    color: var(--color-text-secondary);
-    margin-bottom: 12px;
-    line-height: 1.5;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 500;
   }
 
   .post-tags {
     display: flex;
-    flex-wrap: wrap;
     gap: 6px;
   }
 
-  .tag {
-    display: inline-block;
-    padding: 2px 10px;
-    font-size: 0.8rem;
-    border-radius: 4px;
-    background: var(--color-bg-secondary);
-    color: var(--color-text-secondary);
-    border: 1px solid var(--color-border);
+  .post-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+    transition: color var(--transition);
+  }
+
+  .post-card:hover .post-title {
+    color: var(--accent-color);
+  }
+
+  .post-desc {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .read-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent-color);
   }
 
   .blog-sidebar {
-    width: 220px;
+    width: 240px;
     flex-shrink: 0;
   }
 
-  .blog-sidebar h3 {
-    font-size: 1rem;
-    margin-bottom: 12px;
+  .sidebar-title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-bottom: 16px;
   }
 
   .tag-cloud {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 8px;
   }
 
   .empty-state {
     text-align: center;
-    padding: 80px 0;
-    color: var(--color-text-secondary);
+    padding: 100px 0;
+    color: var(--text-muted);
+    font-size: 1.1rem;
   }
 
   @media (max-width: 768px) {
     .blog-layout {
       flex-direction: column;
+      gap: 40px;
     }
 
     .blog-sidebar {

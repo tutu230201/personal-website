@@ -18,200 +18,413 @@ const recentPosts = posts.slice(0, 3);
 
 <BaseLayout lang={lang}>
   <div class="page">
-    <!-- Hero -->
+    <!-- Hero Section -->
     <section class="hero">
       <div class="container">
-        <div class="hero-content">
-          <div class="hero-avatar">
-            <img src="/images/avatar.jpg" alt="Avatar" width="120" height="120" />
+        <div class="hero-inner">
+          <div class="hero-badge">
+            <span class="dot"></span>
+            全栈开发者 · 设计师 · 创作者
           </div>
           <h1 class="hero-title">
-            {t('home.hero.title')}<br />
-            <span class="hero-name">Your Name</span>
+            <span class="gradient-text">Build things</span><br />
+            that matter.
           </h1>
-          <p class="hero-subtitle">{t('home.hero.subtitle')}</p>
-          <p class="hero-desc">{t('home.hero.description')}</p>
+          <p class="hero-desc">
+            {t('home.hero.description')} 专注于创造优雅、高效的产品体验。
+          </p>
           <div class="hero-actions">
-            <a href={localizePath('/projects', lang)} class="btn btn-primary">{t('home.featured.viewAll')}</a>
-            <a href={localizePath('/contact', lang)} class="btn btn-secondary">{t('contact.title')}</a>
+            <a href={localizePath('/projects', lang)} class="btn btn-primary">
+              查看项目
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href={localizePath('/contact', lang)} class="btn btn-secondary">联系我</a>
+          </div>
+        </div>
+
+        <!-- Bento Grid - Featured -->
+        <div class="bento-grid">
+          <div class="bento-item bento-large card">
+            <div class="bento-content">
+              <span class="bento-label">最新项目</span>
+              <h3 class="bento-title">{featuredProjects[0]?.data.title || '示例项目 A'}</h3>
+              <p class="bento-desc">{featuredProjects[0]?.data.description || '使用 Astro 构建的现代网站'}</p>
+              <div class="bento-tags">
+                {featuredProjects[0]?.data.tags?.map((tag) => (
+                  <span class="tag">{tag}</span>
+                )) || [<span class="tag">Astro</span>, <span class="tag">TypeScript</span>]}
+              </div>
+            </div>
+            <div class="bento-visual">
+              <div class="bento-visual-inner gradient-bg"></div>
+            </div>
+          </div>
+
+          <div class="bento-item card">
+            <div class="bento-content">
+              <span class="bento-label">经验</span>
+              <h3 class="bento-number">5+</h3>
+              <p class="bento-desc">年开发经验</p>
+            </div>
+          </div>
+
+          <div class="bento-item card">
+            <div class="bento-content">
+              <span class="bento-label">开源</span>
+              <h3 class="bento-number">20+</h3>
+              <p class="bento-desc">贡献项目</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Featured Projects -->
+    <!-- Projects Section -->
     {featuredProjects.length > 0 && (
       <section class="section">
         <div class="container">
-          <h2 class="section-title">{t('home.featured.title')}</h2>
+          <div class="section-header">
+            <div>
+              <p class="section-label">Portfolio</p>
+              <h2 class="section-title"><span class="gradient-text">精选项目</span></h2>
+            </div>
+            <a href={localizePath('/projects', lang)} class="btn btn-secondary">
+              查看全部
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
           <div class="project-grid">
             {featuredProjects.slice(0, 3).map((project) => (
               <ProjectCard project={project} lang={lang} />
             ))}
           </div>
-          <div class="view-all">
-            <a href={localizePath('/projects', lang)}>{t('home.featured.viewAll')} →</a>
-          </div>
         </div>
       </section>
     )}
 
-    <!-- Latest Posts -->
+    <!-- Blog Section -->
     {recentPosts.length > 0 && (
       <section class="section">
         <div class="container">
-          <h2 class="section-title">{t('home.latest.title')}</h2>
+          <div class="section-header">
+            <div>
+              <p class="section-label">Writing</p>
+              <h2 class="section-title"><span class="gradient-text">最新文章</span></h2>
+            </div>
+            <a href={localizePath('/blog', lang)} class="btn btn-secondary">
+              更多文章
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
           <div class="post-list">
             {recentPosts.map((post) => (
-              <a href={localizePath(`/blog/${post.slug}`, lang)} class="post-item">
+              <a href={localizePath(`/blog/${post.slug}`, lang)} class="post-card card">
                 <article>
-                  <time class="post-date">{post.data.date.toLocaleDateString(lang === 'zh' ? 'zh-CN' : 'en-US')}</time>
+                  <div class="post-card-header">
+                    <time class="post-date">{post.data.date.toLocaleDateString(lang === 'zh' ? 'zh-CN' : 'en-US')}</time>
+                    {post.data.tags && post.data.tags.length > 0 && (
+                      <div class="post-tags">
+                        {post.data.tags.slice(0, 2).map((tag) => (
+                          <span class="tag">{tag}</span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
                   <h3 class="post-title">{post.data.title}</h3>
                   <p class="post-desc">{post.data.description}</p>
                 </article>
               </a>
             ))}
           </div>
-          <div class="view-all">
-            <a href={localizePath('/blog', lang)}>{t('blog.title')} →</a>
-          </div>
         </div>
       </section>
     )}
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-card">
+          <h2 class="cta-title">有想法？<span class="gradient-text">让我们一起实现。</span></h2>
+          <p class="cta-desc">无论是项目合作还是交流想法，都欢迎联系我。</p>
+          <a href={localizePath('/contact', lang)} class="btn btn-primary">
+            联系我
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
   </div>
 </BaseLayout>
 
 <style>
   .hero {
-    padding: 60px 0 40px;
-    text-align: center;
+    padding: 40px 0 0;
   }
 
-  .hero-content {
-    max-width: 600px;
-    margin: 0 auto;
+  .hero-inner {
+    max-width: 700px;
+    margin-bottom: 60px;
   }
 
-  .hero-avatar img {
-    border-radius: 50%;
-    object-fit: cover;
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
     margin-bottom: 24px;
-    border: 3px solid var(--color-border);
+  }
+
+  .hero-badge .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #34d399;
+    display: inline-block;
   }
 
   .hero-title {
-    font-size: 2.5rem;
-    font-weight: 700;
-    line-height: 1.2;
-    margin-bottom: 16px;
-  }
-
-  .hero-name {
-    background: linear-gradient(135deg, var(--color-accent), #a855f7);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .hero-subtitle {
-    font-size: 1.2rem;
-    color: var(--color-accent);
-    margin-bottom: 12px;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    margin-bottom: 24px;
   }
 
   .hero-desc {
-    color: var(--color-text-secondary);
-    margin-bottom: 32px;
-    font-size: 1.05rem;
+    font-size: 1.15rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 36px;
+    max-width: 540px;
   }
 
   .hero-actions {
     display: flex;
     gap: 12px;
-    justify-content: center;
+    flex-wrap: wrap;
   }
 
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    padding: 10px 24px;
-    border-radius: 8px;
-    font-size: 0.95rem;
-    font-weight: 500;
-    transition: all var(--transition);
-  }
-
-  .btn-primary {
-    background: var(--color-accent);
-    color: #fff;
-  }
-
-  .btn-primary:hover {
-    background: var(--color-accent-hover);
-    color: #fff;
-  }
-
-  .btn-secondary {
-    background: var(--color-bg-secondary);
-    color: var(--color-text);
-    border: 1px solid var(--color-border);
-  }
-
-  .btn-secondary:hover {
-    border-color: var(--color-accent);
-  }
-
-  .section {
-    padding: 40px 0;
-  }
-
-  .project-grid {
+  /* Bento Grid */
+  .bento-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 24px;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    grid-template-rows: auto;
+    gap: 16px;
+    margin-bottom: 80px;
   }
 
-  .view-all {
-    margin-top: 24px;
-    text-align: center;
-  }
-
-  .post-list {
+  .bento-item {
+    padding: 32px;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    justify-content: space-between;
+    min-height: 200px;
   }
 
-  .post-item {
+  .bento-large {
+    position: relative;
+    overflow: hidden;
+    min-height: 280px;
+  }
+
+  .bento-label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 8px;
+  }
+
+  .bento-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+
+  .bento-desc {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+
+  .bento-number {
+    font-size: 3rem;
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin: 16px 0 8px;
+  }
+
+  .bento-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: auto;
+  }
+
+  .bento-visual {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+  }
+
+  .bento-visual-inner {
+    width: 100%;
+    height: 100%;
+    opacity: 0.15;
+  }
+
+  .gradient-bg {
+    background: var(--accent-gradient);
+  }
+
+  /* Sections */
+  .section {
+    padding: 60px 0;
+  }
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 40px;
+  }
+
+  .section-header .section-label {
+    margin-bottom: 4px;
+  }
+
+  .section-header .section-title {
+    margin-bottom: 0;
+  }
+
+  /* Project Grid */
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 20px;
+  }
+
+  /* Post List */
+  .post-list {
+    display: grid;
+    gap: 12px;
+  }
+
+  .post-card {
     display: block;
-    padding: 20px;
-    border: 1px solid var(--color-border);
-    border-radius: 12px;
-    transition: all var(--transition);
-    color: var(--color-text);
+    padding: 28px 32px;
+    color: var(--text-primary);
   }
 
-  .post-item:hover {
-    border-color: var(--color-accent);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  }
-
-  [data-theme='dark'] .post-item:hover {
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  .post-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
   }
 
   .post-date {
-    font-size: 0.85rem;
-    color: var(--color-text-secondary);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .post-tags {
+    display: flex;
+    gap: 6px;
   }
 
   .post-title {
-    font-size: 1.15rem;
-    margin: 4px 0 8px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
   }
 
   .post-desc {
     font-size: 0.9rem;
-    color: var(--color-text-secondary);
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  /* CTA Section */
+  .cta-section {
+    padding: 80px 0 0;
+  }
+
+  .cta-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    padding: 64px;
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .cta-title {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 16px;
+  }
+
+  .cta-desc {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    margin-bottom: 32px;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .bento-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .bento-large {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .bento-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .section-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .project-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .cta-card {
+      padding: 40px 24px;
+    }
+
+    .hero-actions {
+      flex-direction: column;
+    }
+
+    .hero-actions .btn {
+      justify-content: center;
+    }
   }
 </style>

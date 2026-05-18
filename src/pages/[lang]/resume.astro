@@ -10,100 +10,170 @@ const t = useTranslations(lang);
 ---
 
 <BaseLayout lang={lang} title={t('resume.title')}>
-  <div class="page container resume-page">
-    <h1 class="section-title">{t('resume.title')}</h1>
+  <div class="page container">
+    <div class="page-header">
+      <p class="section-label">Resume</p>
+      <h1 class="page-title"><span class="gradient-text">简历</span></h1>
+      <p class="page-desc">
+        我的职业经历和技能概览。
+      </p>
+    </div>
 
-    <section class="resume-section">
-      <h2>{t('resume.experience')}</h2>
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="timeline-header">
-            <h3>高级软件工程师</h3>
-            <span class="timeline-date">2024 - 至今</span>
-          </div>
-          <p class="timeline-org">某某公司</p>
-          <ul class="timeline-desc">
-            <li>负责核心产品的架构设计与开发</li>
-            <li>带领 3 人团队完成多个重要项目</li>
-            <li>优化系统性能，提升 40% 响应速度</li>
-          </ul>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-header">
-            <h3>软件工程师</h3>
-            <span class="timeline-date">2022 - 2024</span>
-          </div>
-          <p class="timeline-org">某某公司</p>
-          <ul class="timeline-desc">
-            <li>参与公司核心产品的开发与维护</li>
-            <li>使用 React + TypeScript 重构前端应用</li>
-            <li>编写自动化测试，覆盖率达到 85%</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="resume-section">
-      <h2>{t('resume.education')}</h2>
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="timeline-header">
-            <h3>计算机科学与技术 本科</h3>
-            <span class="timeline-date">2018 - 2022</span>
-          </div>
-          <p class="timeline-org">某某大学</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="resume-section">
-      <h2>{t('resume.skills')}</h2>
-      <div class="skills-grid">
-        {[
-          { category: '前端', items: ['HTML/CSS', 'JavaScript', 'TypeScript', 'React', 'Vue', 'Astro'] },
-          { category: '后端', items: ['Node.js', 'Python', 'Java', 'Rust'] },
-          { category: '工具', items: ['Git', 'Docker', 'CI/CD', 'Linux'] },
-          { category: '数据库', items: ['MySQL', 'PostgreSQL', 'Redis'] },
-        ].map((group) => (
-          <div class="skill-group">
-            <h3>{group.category}</h3>
-            <div class="skill-items">
-              {group.items.map((skill) => (
-                <span class="skill-tag">{skill}</span>
-              ))}
+    <div class="resume-grid">
+      <!-- Experience -->
+      <section class="resume-section">
+        <h2 class="subsection-title">{t('resume.experience')}</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-card card">
+              <div class="timeline-header">
+                <h3>高级软件工程师</h3>
+                <span class="timeline-date">2024 — 至今</span>
+              </div>
+              <p class="timeline-org">某某公司</p>
+              <ul class="timeline-achievements">
+                <li>负责核心产品的架构设计与开发</li>
+                <li>带领 3 人团队完成多个重要项目</li>
+                <li>优化系统性能，提升 40% 响应速度</li>
+              </ul>
             </div>
           </div>
-        ))}
-      </div>
-    </section>
+          <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-card card">
+              <div class="timeline-header">
+                <h3>软件工程师</h3>
+                <span class="timeline-date">2022 — 2024</span>
+              </div>
+              <p class="timeline-org">某某公司</p>
+              <ul class="timeline-achievements">
+                <li>参与公司核心产品的开发与维护</li>
+                <li>使用 React + TypeScript 重构前端应用</li>
+                <li>编写自动化测试，覆盖率达到 85%</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Education -->
+      <section class="resume-section">
+        <h2 class="subsection-title">{t('resume.education')}</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-card card">
+              <div class="timeline-header">
+                <h3>计算机科学与技术 本科</h3>
+                <span class="timeline-date">2018 — 2022</span>
+              </div>
+              <p class="timeline-org">某某大学</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section class="resume-section">
+        <h2 class="subsection-title">{t('resume.skills')}</h2>
+        <div class="skills-grid">
+          {[
+            { category: '前端', items: ['HTML/CSS', 'JavaScript', 'TypeScript', 'React', 'Vue', 'Astro'] },
+            { category: '后端', items: ['Node.js', 'Python', 'Java', 'Rust'] },
+            { category: '工具', items: ['Git', 'Docker', 'CI/CD', 'Linux'] },
+            { category: '数据库', items: ['MySQL', 'PostgreSQL', 'Redis'] },
+          ].map((group) => (
+            <div class="skill-group card">
+              <h3 class="skill-category">{group.category}</h3>
+              <div class="skill-items">
+                {group.items.map((skill) => (
+                  <span class="skill-tag">{skill}</span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
   </div>
 </BaseLayout>
 
 <style>
-  .resume-page {
+  .page-header {
+    max-width: 600px;
+    margin-bottom: 60px;
+  }
+
+  .page-title {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    margin-bottom: 16px;
+  }
+
+  .page-desc {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  .resume-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
     max-width: 800px;
   }
 
-  .resume-section {
-    margin-bottom: 48px;
-  }
-
-  .resume-section > h2 {
-    font-size: 1.4rem;
-    margin-bottom: 20px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--color-border);
+  .subsection-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-color);
   }
 
   .timeline {
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
+    position: relative;
+    padding-left: 32px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 12px;
+    bottom: 12px;
+    width: 2px;
+    background: var(--border-color);
   }
 
   .timeline-item {
-    padding-left: 20px;
-    border-left: 2px solid var(--color-border);
+    position: relative;
+    margin-bottom: 16px;
+  }
+
+  .timeline-marker {
+    position: absolute;
+    left: -32px;
+    top: 14px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--bg-primary);
+    border: 2px solid var(--border-color);
+    z-index: 1;
+  }
+
+  .timeline-item:first-child .timeline-marker {
+    border-color: var(--accent-color);
+    background: var(--accent-color);
+    box-shadow: 0 0 0 4px rgba(129, 140, 248, 0.15);
+  }
+
+  .timeline-card {
+    padding: 24px;
   }
 
   .timeline-header {
@@ -111,63 +181,95 @@ const t = useTranslations(lang);
     justify-content: space-between;
     align-items: baseline;
     margin-bottom: 4px;
+    gap: 16px;
   }
 
   .timeline-header h3 {
-    font-size: 1.1rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
   }
 
   .timeline-date {
-    font-size: 0.9rem;
-    color: var(--color-text-secondary);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent-color);
+    white-space: nowrap;
   }
 
   .timeline-org {
-    color: var(--color-accent);
-    font-size: 0.95rem;
-    margin-bottom: 8px;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 12px;
   }
 
-  .timeline-desc {
+  .timeline-achievements {
     padding-left: 20px;
-    color: var(--color-text-secondary);
-    font-size: 0.95rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.7;
   }
 
-  .timeline-desc li {
+  .timeline-achievements li {
     margin-bottom: 4px;
   }
 
   .skills-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 24px;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
   }
 
-  .skill-group h3 {
-    font-size: 1rem;
-    margin-bottom: 10px;
-    color: var(--color-text-secondary);
+  .skill-group {
+    padding: 24px;
+  }
+
+  .skill-category {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-bottom: 14px;
   }
 
   .skill-items {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 6px;
   }
 
   .skill-tag {
     display: inline-block;
     padding: 4px 12px;
-    border-radius: 6px;
-    font-size: 0.85rem;
-    background: var(--color-bg-secondary);
-    border: 1px solid var(--color-border);
+    border-radius: 100px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    transition: all var(--transition);
+  }
+
+  .skill-tag:hover {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
   }
 
   @media (max-width: 640px) {
     .timeline-header {
       flex-direction: column;
+      gap: 4px;
+    }
+
+    .skills-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 400px) {
+    .skills-grid {
+      grid-template-columns: 1fr;
     }
   }
 </style>

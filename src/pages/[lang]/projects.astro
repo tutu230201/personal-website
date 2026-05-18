@@ -14,7 +14,13 @@ const projects = await getProjects(lang);
 
 <BaseLayout lang={lang} title={t('projects.title')}>
   <div class="page container">
-    <h1 class="section-title">{t('projects.title')}</h1>
+    <div class="page-header">
+      <p class="section-label">Portfolio</p>
+      <h1 class="page-title"><span class="gradient-text">我的项目</span></h1>
+      <p class="page-desc">
+        这里展示我参与和主导的项目。每个项目都代表着一段探索和成长的过程。
+      </p>
+    </div>
 
     {projects.length > 0 ? (
       <div class="projects-grid">
@@ -31,15 +37,40 @@ const projects = await getProjects(lang);
 </BaseLayout>
 
 <style>
+  .page-header {
+    max-width: 600px;
+    margin-bottom: 60px;
+  }
+
+  .page-title {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    margin-bottom: 16px;
+  }
+
+  .page-desc {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
   .projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 24px;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 20px;
   }
 
   .empty-state {
     text-align: center;
-    padding: 80px 0;
-    color: var(--color-text-secondary);
+    padding: 100px 0;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+  }
+
+  @media (max-width: 640px) {
+    .projects-grid {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

@@ -11,186 +11,250 @@ const t = useTranslations(lang);
 
 <BaseLayout lang={lang} title={t('about.title')}>
   <div class="page container">
-    <h1 class="section-title">{t('about.title')}</h1>
+    <div class="page-header">
+      <p class="section-label">About</p>
+      <h1 class="page-title"><span class="gradient-text">关于我</span></h1>
+    </div>
 
-    <div class="about-content">
-      <div class="about-intro">
-        <img src="/images/avatar.jpg" alt="Avatar" class="about-avatar" width="200" height="200" />
-        <div class="about-text">
-          <h2>Your Name</h2>
-          <p class="about-role">{t('home.hero.subtitle')}</p>
-          <p>
-            这里写你的个人介绍。可以写你的背景、兴趣、职业经历等。
+    <div class="about-grid">
+      <!-- Avatar + Intro -->
+      <div class="about-intro card">
+        <div class="avatar-wrapper">
+          <img src="/images/avatar.jpg" alt="Avatar" />
+        </div>
+        <div class="intro-text">
+          <h2 class="intro-name">Your Name</h2>
+          <p class="intro-role">全栈开发者 · 设计师 · 创作者</p>
+          <p class="intro-desc">
+            我是一名热爱技术的全栈开发者，专注于构建优雅、高效的产品。
+            我相信好的设计和好的代码同样重要。
           </p>
-          <p>
-            这是一个支持中英文的个人网站模板。你可以自由修改这里的内容。
+          <p class="intro-desc">
+            这个网站是我展示作品的平台，也是我与世界分享想法的地方。
           </p>
-          <a href="/resume.pdf" class="btn btn-primary" download>{t('about.download')}</a>
+          <a href="/resume.pdf" class="btn btn-secondary" download>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            {t('about.download')}
+          </a>
         </div>
       </div>
 
-      <section class="about-section">
-        <h2>{t('resume.skills')}</h2>
+      <!-- Skills -->
+      <div class="skills-section">
+        <h2 class="subsection-title">技能</h2>
         <div class="skills-cloud">
-          {['JavaScript', 'TypeScript', 'React', 'Vue', 'Node.js', 'Python', 'CSS', 'HTML', 'Git', 'Docker', 'Astro', 'Rust'].map(
-            (skill) => (
-              <span class="skill-tag">{skill}</span>
-            )
-          )}
+          {['JavaScript', 'TypeScript', 'React', 'Vue', 'Node.js', 'Python', 'CSS', 'HTML', 'Git', 'Docker', 'Astro', 'Rust', 'PostgreSQL', 'Redis', 'Linux', 'Figma'].map((skill) => (
+            <span class="skill-tag">{skill}</span>
+          ))}
         </div>
-      </section>
+      </div>
 
-      <section class="about-section">
-        <h2>{t('resume.experience')}</h2>
+      <!-- Experience Timeline -->
+      <div class="timeline-section">
+        <h2 class="subsection-title">工作经历</h2>
         <div class="timeline">
           <div class="timeline-item">
-            <div class="timeline-date">2024 - 至今</div>
-            <div class="timeline-content">
+            <div class="timeline-marker"></div>
+            <div class="timeline-card card">
+              <div class="timeline-date">2024 — 至今</div>
               <h3>高级软件工程师</h3>
               <p class="timeline-company">某某公司</p>
-              <p>在这里描述你的工作职责和成就。</p>
+              <p class="timeline-desc">
+                负责核心产品的架构设计与开发，带领团队完成多个重要项目，优化系统性能。
+              </p>
             </div>
           </div>
           <div class="timeline-item">
-            <div class="timeline-date">2022 - 2024</div>
-            <div class="timeline-content">
+            <div class="timeline-marker"></div>
+            <div class="timeline-card card">
+              <div class="timeline-date">2022 — 2024</div>
               <h3>软件工程师</h3>
               <p class="timeline-company">某某公司</p>
-              <p>在这里描述你的工作职责和成就。</p>
+              <p class="timeline-desc">
+                参与核心产品开发，使用 React + TypeScript 重构前端应用，编写自动化测试。
+              </p>
             </div>
           </div>
         </div>
-      </section>
+      </div>
 
-      <section class="about-section">
-        <h2>{t('resume.education')}</h2>
+      <!-- Education -->
+      <div class="timeline-section">
+        <h2 class="subsection-title">教育背景</h2>
         <div class="timeline">
           <div class="timeline-item">
-            <div class="timeline-date">2018 - 2022</div>
-            <div class="timeline-content">
-              <h3>计算机科学 本科</h3>
+            <div class="timeline-marker"></div>
+            <div class="timeline-card card">
+              <div class="timeline-date">2018 — 2022</div>
+              <h3>计算机科学与技术 本科</h3>
               <p class="timeline-company">某某大学</p>
             </div>
           </div>
         </div>
-      </section>
+      </div>
     </div>
   </div>
 </BaseLayout>
 
 <style>
-  .about-content {
+  .page-header {
+    margin-bottom: 48px;
+  }
+
+  .page-title {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+  }
+
+  .about-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
     max-width: 800px;
   }
 
+  /* Intro Card */
   .about-intro {
     display: flex;
     gap: 40px;
+    padding: 40px;
     align-items: flex-start;
-    margin-bottom: 48px;
   }
 
-  .about-avatar {
-    border-radius: 16px;
-    object-fit: cover;
+  .avatar-wrapper {
     flex-shrink: 0;
   }
 
-  .about-text h2 {
+  .avatar-wrapper img {
+    width: 120px;
+    height: 120px;
+    border-radius: var(--radius-xl);
+    object-fit: cover;
+    border: 2px solid var(--border-color);
+  }
+
+  .intro-name {
     font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
     margin-bottom: 4px;
   }
 
-  .about-role {
-    color: var(--color-accent);
-    margin-bottom: 16px;
+  .intro-role {
+    color: var(--accent-color);
+    font-weight: 500;
+    margin-bottom: 20px;
   }
 
-  .about-text p {
-    margin-bottom: 12px;
+  .intro-desc {
+    color: var(--text-secondary);
     line-height: 1.7;
+    margin-bottom: 12px;
   }
 
-  .about-section {
-    margin-bottom: 48px;
-  }
-
-  .about-section h2 {
-    font-size: 1.4rem;
-    margin-bottom: 16px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--color-border);
+  /* Skills */
+  .subsection-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
   }
 
   .skills-cloud {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 8px;
   }
 
   .skill-tag {
     display: inline-block;
-    padding: 6px 16px;
-    border-radius: 20px;
-    font-size: 0.9rem;
-    background: var(--color-bg-secondary);
-    border: 1px solid var(--color-border);
+    padding: 8px 18px;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
     transition: all var(--transition);
   }
 
   .skill-tag:hover {
-    border-color: var(--color-accent);
-    color: var(--color-accent);
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+    background: rgba(129, 140, 248, 0.05);
+  }
+
+  /* Timeline */
+  .timeline-section {
+    position: relative;
   }
 
   .timeline {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
+    position: relative;
+    padding-left: 32px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 12px;
+    bottom: 12px;
+    width: 2px;
+    background: var(--border-color);
   }
 
   .timeline-item {
-    display: flex;
-    gap: 24px;
+    position: relative;
+    margin-bottom: 20px;
+  }
+
+  .timeline-marker {
+    position: absolute;
+    left: -32px;
+    top: 14px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--bg-primary);
+    border: 2px solid var(--accent-color);
+    z-index: 1;
+  }
+
+  .timeline-item:first-child .timeline-marker {
+    background: var(--accent-color);
+    box-shadow: 0 0 0 4px rgba(129, 140, 248, 0.2);
+  }
+
+  .timeline-card {
+    padding: 24px;
   }
 
   .timeline-date {
-    min-width: 120px;
-    font-size: 0.9rem;
-    color: var(--color-text-secondary);
-    font-weight: 500;
-  }
-
-  .timeline-content h3 {
-    font-size: 1.1rem;
-    margin-bottom: 2px;
-  }
-
-  .timeline-company {
-    color: var(--color-text-secondary);
-    font-size: 0.9rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent-color);
     margin-bottom: 8px;
   }
 
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    padding: 10px 24px;
-    border-radius: 8px;
-    font-size: 0.95rem;
-    font-weight: 500;
-    transition: all var(--transition);
-    margin-top: 16px;
+  .timeline-card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
   }
 
-  .btn-primary {
-    background: var(--color-accent);
-    color: #fff;
+  .timeline-company {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 12px;
   }
 
-  .btn-primary:hover {
-    background: var(--color-accent-hover);
-    color: #fff;
+  .timeline-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.6;
   }
 
   @media (max-width: 640px) {
@@ -200,9 +264,8 @@ const t = useTranslations(lang);
       text-align: center;
     }
 
-    .timeline-item {
-      flex-direction: column;
-      gap: 4px;
+    .about-intro .btn {
+      margin: 0 auto;
     }
   }
 </style>
